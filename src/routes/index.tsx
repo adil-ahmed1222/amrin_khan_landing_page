@@ -8,7 +8,7 @@ import { AppointmentForm } from "@/components/couture/AppointmentForm";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/amrin-khan-logo.png";
 
-import { hero, heroMobile, FEATURES, NAMED, FAQ, WW } from '@/data/content';
+import { hero, heroMobile, FEATURES, NAMED, FAQ, WW, ATELIER } from '@/data/content';
 import { motion, useReducedMotion, useInView } from 'framer-motion';
 import { Experience, Magnetic, ImageReveal, TiltSurface } from '@/components/motion/Experience';
 import { Marquee, Intro, Craft, Trust } from '@/components/sections/Editorial';
@@ -18,6 +18,7 @@ import { ArrowUp, ExternalLink } from 'lucide-react';
 import { usePageExperience } from '@/providers/PageExperience';
 import { IMAGES, SIGNATURE_IMAGES } from '@/data/images';
 import { CampaignImage, CollectionPhoto } from '@/components/media/CampaignImage';
+import { WhatsAppButton, WhatsAppLink } from '@/components/couture/WhatsAppLink';
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -91,7 +92,7 @@ function AppointmentSection() {
           <p className="mt-8 max-w-sm font-light text-ivory/75">
             Begin a personal consultation to explore the collections suited to your occasion and individual style.
           </p>
-          <a href="https://amrinkhan.com/booknow" {...ext} className="eyebrow mt-10 inline-flex items-center gap-3 border-b border-gold/50 pb-2 text-gold group">Or book on amrinkhan.com <Arrow /></a>
+          <div className="appointment-contact"><a href="https://amrinkhan.com/booknow" {...ext} className="eyebrow inline-flex items-center gap-3 border-b border-gold/50 pb-2 text-gold group">Or book on amrinkhan.com <Arrow /></a><WhatsAppLink className="whatsapp-inline" /></div>
         </Reveal>
         <Reveal delay={150} className="appointment-panel appointment-glass lg:col-span-6 lg:col-start-7"><AppointmentForm /></Reveal>
       </div>
@@ -100,6 +101,30 @@ function AppointmentSection() {
 }
 
 function FaqSection(){return <section aria-labelledby="faq-title" className="section-space section-ivory bg-ivory"><div className="editorial-container grid gap-12 lg:grid-cols-12"><Reveal className="lg:col-span-4"><h2 id="faq-title" className="headline-lg">Questions</h2></Reveal><Reveal delay={100} className="lg:col-span-7 lg:col-start-6"><Accordion type="single" collapsible className="border-t border-border">{FAQ.map(([q,a],i)=><AccordionItem key={q} value={String(i)}><AccordionTrigger className="faq-trigger py-7 font-display text-2xl font-normal hover:no-underline md:text-3xl">{q}</AccordionTrigger><AccordionContent className="max-w-xl pb-8 text-sm font-light leading-relaxed text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></Reveal></div></section>;}
+
+function VisitSection() {
+  return (
+    <section id="visit" aria-labelledby="visit-title" className="section-space section-ink bg-ink text-ivory">
+      <div className="editorial-container grid items-center gap-14 lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <p className="eyebrow text-gold">The Atelier</p>
+          <h2 id="visit-title" className="headline-lg mt-6">{ATELIER.label}</h2>
+          <p className="visit-address mt-8">{ATELIER.lines.map((line) => <span key={line}>{line}</span>)}</p>
+          <Magnetic><CoutureLink href={ATELIER.directions} {...ext} variant="metal" className="mt-10">Get directions <Arrow /></CoutureLink></Magnetic>
+        </Reveal>
+        <Reveal delay={120} className="visit-map lg:col-span-7">
+          <iframe
+            title={ATELIER.label}
+            src={ATELIER.embed}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
 function FooterSection() {
   return (
@@ -120,17 +145,21 @@ function FooterSection() {
             <p className="eyebrow text-gold">House</p>
             <ul className="mt-6 space-y-3 font-light text-ivory/70">
               <li><a href="#craft" className="hover:text-gold">Our Story</a></li>
+              <li><a href="#visit" className="hover:text-gold">Visit the atelier</a></li>
               <li><a href="https://amrinkhan.com/" {...ext} className="hover:text-gold">amrinkhan.com</a></li>
               <li><a href="https://amrinkhan.com/" {...ext} className="hover:text-gold">Privacy & Terms</a></li>
             </ul>
           </div>
-          <div className="lg:col-span-2 lg:text-right">
+          <div className="private-client lg:col-span-2">
             <p className="eyebrow text-gold">Private Client</p>
-            <p className="mt-6 font-display text-3xl">Begin your couture journey.</p>
-            <Magnetic><CoutureLink href="#appointment" variant="metal" className="mt-8">Book an appointment <Arrow /></CoutureLink></Magnetic>
+            <p className="private-client-title">Begin your couture journey.</p>
+            <div className="private-client-actions">
+              <Magnetic><CoutureLink href="#appointment" variant="metal">Book an appointment <Arrow /></CoutureLink></Magnetic>
+              <WhatsAppLink className="whatsapp-footer" />
+            </div>
           </div>
         </div>
-        <FooterWordmark/><div className="mt-8 flex items-center justify-between gap-4"><p className="eyebrow text-ivory/60">© {new Date().getFullYear()} Amrin Khan. All rights reserved.</p><Button asChild variant="ghost" size="icon" className="h-12 w-12 text-gold hover:bg-gold/10"><a href="#top" aria-label="Back to top"><ArrowUp/></a></Button></div>
+        <FooterWordmark/><div className="mt-8 flex items-center justify-between gap-4"><p className="eyebrow text-ivory/60">© {new Date().getFullYear()} Amrin Khan. All rights reserved.</p><Button asChild variant="ghost" size="icon" className="footer-top h-12 w-12 text-gold hover:bg-gold/10"><a href="#top" aria-label="Back to top"><ArrowUp/></a></Button></div>
       </div>
     </footer>
   );
@@ -146,8 +175,8 @@ const MobileAction=memo(function MobileAction(){
  return visible?<div className="mobile-action"><CoutureLink href="#appointment" variant="metal" className="grow">Book Appointment <Arrow/></CoutureLink><Button asChild variant="outline" size="icon" className="h-12 w-12 rounded-full"><a href="https://amrinkhan.com/booknow" {...ext} aria-label="Book on amrinkhan.com"><ExternalLink/></a></Button></div>:null;
 });
 function Index(){
- const jsonLd={'@context':'https://schema.org','@graph':[{'@type':'Organization',name:'Amrin Khan',url:'https://amrinkhan.com/'},{'@type':'FAQPage',mainEntity:FAQ.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
- return <><Experience/><SiteHeader/><main id="main-content"><Hero/><Marquee/><Intro/><Collections/><NamedCollections/><Craft/><Trust/><Appointment/><Faq/></main><Footer/><MobileAction/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/></>;
+ const jsonLd={'@context':'https://schema.org','@graph':[{'@type':'Organization',name:'Amrin Khan',url:'https://amrinkhan.com/',telephone:'+919824677719',address:{'@type':'PostalAddress',streetAddress:'3rd Floor, Sanghi One, CC8W+74C, Gaffar Khan Colony',addressLocality:'Hyderabad',addressRegion:'Telangana',postalCode:'500034',addressCountry:'IN'},geo:{'@type':'GeoCoordinates',latitude:ATELIER.latitude,longitude:ATELIER.longitude},contactPoint:{'@type':'ContactPoint',telephone:'+919824677719','contactType':'customer service',availableLanguage:'English'}},{'@type':'FAQPage',mainEntity:FAQ.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+ return <><Experience/><SiteHeader/><main id="main-content"><Hero/><Marquee/><Intro/><Collections/><NamedCollections/><Craft/><Trust/><Appointment/><Faq/><Visit/></main><Footer/><WhatsAppButton /><MobileAction/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/></>;
 }
 
-const Hero=memo(HeroSection),Collections=memo(CollectionsSection),NamedCollections=memo(NamedCollectionsSection),Appointment=memo(AppointmentSection),Faq=memo(FaqSection),Footer=memo(FooterSection);
+const Hero=memo(HeroSection),Collections=memo(CollectionsSection),NamedCollections=memo(NamedCollectionsSection),Appointment=memo(AppointmentSection),Faq=memo(FaqSection),Visit=memo(VisitSection),Footer=memo(FooterSection);

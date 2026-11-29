@@ -28,6 +28,18 @@ export const NAV = [
  {label:"Men's Wear",href:'https://amrinkhan.com/mens-wear'},
  {label:'Our Story',href:'#craft'},
 ];
-// PLACEHOLDER: announcement offers and contact details await confirmation.
+// PLACEHOLDER: announcement offers and remaining contact details await confirmation.
 export const ANNOUNCEMENTS = ['Private appointments now open for the wedding season','Complimentary design consultation with every booking','Visit the atelier by appointment'];
-export const MENU_CONTACT = ['Phone · To be confirmed','Email · To be confirmed','Instagram · To be confirmed'];
+const WHATSAPP_NOTE = 'Welcome to Amrin Khan — where elegance meets exquisite craftsmanship. Let us help you find your perfect ensemble.';
+export const WHATSAPP = {
+  href: `https://wa.me/919824677719?text=${encodeURIComponent(WHATSAPP_NOTE)}`,
+} as const;
+export const MENU_CONTACT = ['Email · To be confirmed','Instagram · To be confirmed'];
+export const ATELIER = {
+  label: 'Visit Amrin Khan – 3rd Floor',
+  lines: ['Sanghi One', 'CC8W+74C, Gaffar Khan Colony', 'Banjara Hills, Hyderabad', 'Telangana 500034'],
+  latitude: 17.4158955,
+  longitude: 78.4452122,
+  embed: 'https://www.google.com/maps?q=Sanghi+One,+CC8W%2B74C,+Banjara+Hills,+Hyderabad&z=17&hl=en&output=embed',
+  directions: 'https://www.google.com/maps/dir/?api=1&destination=17.4158955,78.4452122',
+} as const;
